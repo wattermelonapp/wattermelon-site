@@ -636,7 +636,12 @@
       ];
       if (rideT >= 1) cells[0][1] = '175', cells[1][1] = '29.0';
       if (small) cells = cells.slice(2);
-      const vpx = Math.min(u * .32, w * .085), gap = small ? w * .3 : Math.min(w * .17, 200), vy = Math.max(h * .14, HEAD_H + vpx * .85 + 8), lpx = Math.max(10, vpx * .26);
+      const gap = small ? w * .3 : Math.min(w * .17, 200);
+      // size the numbers so the widest possible value still fits its own column (no overlap on any screen)
+      let vpx = Math.min(u * .32, w * .085);
+      ctx.font = font(vpx); const widest = Math.max(...['888', '88.8', '88.8', '8:88', '8,888'].slice(5 - cells.length).map(t => ctx.measureText(t).width));
+      vpx = vpx * Math.min(1, gap * .86 / widest);
+      const vy = Math.max(h * .14, HEAD_H + vpx * .85 + 8), lpx = Math.max(10, vpx * .26);
       cells.forEach((d, k) => {
         const x = w * .5 + (k - (cells.length - 1) / 2) * gap, last = k === cells.length - 1;
         text(d[0].toUpperCase(), x, vy - vpx * .85, lpx, C.soft, 600);
