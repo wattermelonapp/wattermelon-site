@@ -227,7 +227,7 @@
 
 <header class="top">
   <div class="brand"><canvas id="brand-logo" width="60" height="60" aria-hidden="true"></canvas><span><b>Watt</b>ermelon</span></div>
-  <a class="pill cta" id="skip" href="#beta-form">Join the beta</a>
+  <a class="pill cta" id="skip" href="#launch">Coming soon</a>
 </header>
 
 <main>
@@ -311,34 +311,15 @@
         </div>
 
         <div class="chapter" data-start="0.915" data-end="1.00">
-          <span class="eyebrow">Beta on iOS</span>
-          <h2>Free during the <em>beta.</em></h2>
-          <p>We're looking for 20 riders on iPhone. Leave your email - we'll send the TestFlight invite.</p>
-          <form id="beta-form" class="beta" novalidate>
-            <div class="fields">
-              <label class="sr" for="beta-email">Email</label>
-              <input id="beta-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required maxlength="254">
-              <label class="sr" for="beta-rides">I ride with</label>
-              <select id="beta-rides" name="rides_with">
-                <option value="">I ride with...</option>
-                <option value="garmin">Garmin</option>
-                <option value="zwift">Zwift</option>
-                <option value="intervals">intervals.icu</option>
-                <option value="apple_health">Apple Watch / Health</option>
-                <option value="other">Something else</option>
-              </select>
-              <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-              <button class="btn" type="submit">Request a spot</button>
-            </div>
-            <p class="fine" id="beta-msg" role="status" aria-live="polite">We only use your email for the beta invite. By requesting a spot you accept the <a href="/terms/">Terms</a> and the <a href="/privacy/">Privacy Policy</a>. 18+</p>
-          </form>
-          <div id="beta-done" class="beta-done" hidden>
-            <strong>You're on the list.</strong>
-            <span id="beta-done-text">Check your inbox for a confirmation. We'll email your TestFlight invite when your spot opens.</span>
+          <span class="eyebrow">iPhone app</span>
+          <h2>Coming to the App Store - <em>free at launch.</em></h2>
+          <p>Follow along on Instagram to see it first.</p>
+          <div class="launch" id="launch" style="margin:22px auto 0">
+            <a class="btn" href="https://www.instagram.com/wattermelon.app/" target="_blank" rel="noopener">Follow @wattermelon.app</a>
           </div>
           <nav class="end-links" aria-label="Site links">
-            <span>© 2026 Wattermelon</span><span class="age" title="For adults only">18+</span><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:hello@wattermelon.com">hello@wattermelon.com</a><a href="https://www.instagram.com/wattermelon.app/" target="_blank" rel="noopener">Instagram</a>
-            <span class="nocookie">No cookies, no trackers.</span>
+            <span>© 2026 Wattermelon</span><span class="age" title="For adults only">18+</span><a href="/support/">Support</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:hello@wattermelon.com">hello@wattermelon.com</a><a href="https://www.instagram.com/wattermelon.app/" target="_blank" rel="noopener">Instagram</a>
+            <span class="nocookie">No cookies.</span>
           </nav>
         </div>
       </div>
@@ -354,7 +335,7 @@
   <a href="/privacy/">Privacy</a>
   <a href="mailto:hello@wattermelon.com">hello@wattermelon.com</a>
   <a href="https://www.instagram.com/wattermelon.app/" target="_blank" rel="noopener">@wattermelon.app</a>
-  <span class="nocookie">This site uses no cookies and no trackers.</span>
+  <span class="nocookie">This site uses no cookies.</span>
 </footer>
 
 <script>
@@ -835,37 +816,6 @@
     }
     requestAnimationFrame(tick);
   }
-
-  /* ---------- Beta request form ----------
-     The request goes to a small server function in the Wattermelon Supabase project.
-     It saves the request and sends the confirmation email. No keys are needed here.
-     ------------------------------------------ */
-  const BETA_URL = 'https://cswaebpagfaxjgefgbdw.supabase.co/functions/v1/beta-request';
-  const form = $('#beta-form'), msg = $('#beta-msg'), done = $('#beta-done');
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const email = form.email.value.trim(), btn = form.querySelector('button');
-    const fail = t => { msg.textContent = t; msg.classList.add('err'); };
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { form.email.classList.add('bad'); form.email.focus(); return fail('Please enter a valid email.'); }
-    form.email.classList.remove('bad');
-    btn.disabled = true; btn.textContent = 'Sending...';
-    try {
-      const r = await fetch(BETA_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, rides_with: form.rides_with.value || null, website: form.website.value })
-      });
-      if (r.status === 429) throw new Error('busy');
-      if (r.status === 400) throw new Error('email');
-      if (!r.ok) throw new Error('server');
-      form.hidden = true; done.hidden = false;
-    } catch (err) {
-      btn.disabled = false; btn.textContent = 'Request a spot';
-      fail(err.message === 'busy' ? 'Too many requests right now. Please try again in an hour.'
-        : err.message === 'email' ? 'Please check the email address.'
-        : 'Something went wrong. Please try again or write to hello@wattermelon.com.');
-    }
-  });
 
   /* ---------- Header button: go straight to the request form ----------
      No fly-through of every scene: the screen dims for a moment, the page jumps to the last
