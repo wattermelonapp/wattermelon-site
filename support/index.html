@@ -1,44 +1,118 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Support - Wattermelon</title><link rel="icon" href="/favicon.ico" sizes="any">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Support - Wattermelon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Help with the Wattermelon app for iPhone: contact, account, data deletion, payments and safety.">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="Wattermelon">
-<meta property="og:description" content="An app for cyclists: training, fuel and people to ride with.">
-<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://wattermelon.com/support/">
+<meta property="og:title" content="Wattermelon Support">
 <meta property="og:image" content="https://wattermelon.com/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0d0a">
+<meta name="theme-color" content="#0B0D0A">
+<link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--bg:#0b0d0a;--text:#eef3e8;--muted:#8f9a87;--lime:#b6f23a;--card:#141712}
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
-main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
-.logo{font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--text);text-decoration:none} .logo b{color:var(--lime)}
-h1{font-size:clamp(30px,7vw,44px);line-height:1.05;letter-spacing:-.03em;margin:28px 0 6px}
-.edition{color:var(--muted);font-size:14px;margin:0 0 28px}
-section{background:var(--card);border-radius:18px;padding:18px 20px;margin:0 0 12px}
-h2{font-size:18px;margin:0 0 8px} p{margin:0 0 8px} ul{margin:0;padding-left:20px} li{margin:0 0 6px}
-a{color:var(--lime)} footer{margin-top:28px;color:var(--muted);font-size:14px} footer a{color:var(--muted)}
-</style><style>
-  .lang { position:fixed; top:max(14px, env(safe-area-inset-top)); right:max(14px, env(safe-area-inset-right)); z-index:50;
-    display:flex; gap:2px; padding:3px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08);
-    font:700 11px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing:.08em; }
-  .lang a { color:#8f9a87; text-decoration:none; padding:6px 9px; border-radius:999px; }
-  .lang a[aria-current] { background:#c7ff0d; color:#0b0d0a; }
-  .lang a:not([aria-current]):hover { color:#eef3e8; }
-  @media (max-width:560px) { body { padding-top:68px !important; } }
+@font-face{font-family:"Inter Tight";src:url("/fonts/inter-tight-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#0B0D0A;--lime:#C7FF0D;--flesh:#FF4D5E;--text:#F4F7EE;--soft:#A9B0A0;--mute:#6F7667;--card:#141712;--line:rgba(255,255,255,.08)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 clamp(18px,4vw,32px)}
+header{padding:22px 0;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+.brand b{color:var(--lime)}
+.pill{font-size:12.5px;font-weight:600;color:var(--soft);padding:7px 13px;border:1px solid rgba(255,255,255,.14);border-radius:999px;text-decoration:none}
+.hero{position:relative;padding:48px 0 36px}
+.hero:before{content:"";position:absolute;inset:-40px -20% auto auto;width:420px;height:420px;background:radial-gradient(circle,rgba(199,255,13,.16),transparent 65%);pointer-events:none;z-index:-1}
+.kicker{color:var(--lime);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
+h1{font-size:clamp(42px,9vw,72px);line-height:.95;letter-spacing:-.045em;margin:0 0 18px;font-weight:800}
+h1 span{color:var(--lime)}
+.lead{font-size:19px;line-height:1.5;color:var(--soft);margin:0;max-width:540px}
+.contact{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;background:var(--lime);color:#0B0D0A;border-radius:24px;padding:26px 28px;margin:8px 0 44px}
+.contact h2{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}
+.contact p{margin:0;font-size:15px;opacity:.75;max-width:380px;line-height:1.45}
+.btn{display:inline-block;background:#0B0D0A;color:var(--text);text-decoration:none;font-weight:700;font-size:16px;padding:14px 22px;border-radius:999px;white-space:nowrap}
+h3.sec{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 14px;font-weight:700}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:0 0 10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:20px 22px;font-size:18px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary .ic{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(199,255,13,.1);display:grid;place-items:center;font-size:17px}
+summary:after{content:"+";margin-left:auto;color:var(--lime);font-size:24px;font-weight:400;transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+.ans{padding:0 22px 20px 22px;color:var(--soft);font-size:16px;line-height:1.6}
+.ans p{margin:0 0 10px}.ans p:last-child{margin:0}
+.ans b{color:var(--text)}
+.ans a{color:var(--lime)}
+.legal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:34px 0 0}
+.legal a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;font-weight:700;font-size:17px}
+.legal a span{display:block;color:var(--mute);font-weight:500;font-size:14px;margin-top:4px}
+.legal a:hover,details:hover{border-color:rgba(199,255,13,.35)}
+footer{margin:56px 0 0;padding:30px 0 44px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:center;font-size:14px;color:var(--mute)}
+footer a{text-decoration:none;color:var(--soft)}
+@media (max-width:560px){.ans{padding-left:22px}.legal{grid-template-columns:1fr}.contact{padding:22px}}
 </style>
 <script data-goatcounter="https://wattermelon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</head><body>
-<main>
-<a class="logo" href="/"><img src="/logo-mark.svg" alt="" width="34" height="34" style="vertical-align:-9px;margin-right:9px"><b>Watt</b>ermelon</a>
-<h1>Support</h1><p class="edition">Help with the Wattermelon app for iPhone</p>
-<section><h2>Contact us</h2><p>Email <a href="mailto:hello@wattermelon.com">hello@wattermelon.com</a>. Write in English, Danish or Russian. Tell us your iPhone model, iOS version and what happened; a screenshot helps.</p></section>
-<section><h2>Account</h2><p><b>Can't sign in?</b> Use "Forgot password" on the sign-in screen and follow the link in the email. No email? Check your spam folder or write to us.</p><p><b>Change your details:</b> Profile in the app.</p></section>
-<section><h2>Delete your account and data</h2><p>In the app: Profile › Delete account. This removes your account and data; backups are erased within 90 days. Can't open the app? Email <a href="mailto:hello@wattermelon.com">hello@wattermelon.com</a> from the address of your account and we will delete it for you.</p></section>
-<section><h2>Subscriptions and payments</h2><p>Wattermelon is free. If paid features are added later, they are billed by Apple. You manage or cancel a subscription in iPhone Settings › your name › Subscriptions. Refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p></section>
-<section><h2>Reports and safety</h2><p>In "Together" you can report any invite or message and block its author. We review reports within 24 hours. If someone is in danger, call your local emergency number first. Other concerns: <a href="mailto:hello@wattermelon.com">hello@wattermelon.com</a>.</p></section>
-<section><h2>Connections</h2><p>Garmin Connect, Apple Health and intervals.icu are connected in the app under Connections. To stop sharing, disconnect the source there.</p></section>
-<section><h2>Legal</h2><p><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a></p></section>
-<footer><a href="/">Home</a> · <a href="/support/">Support</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="mailto:hello@wattermelon.com">hello@wattermelon.com</a></footer>
-</main></body></html>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="/"><img src="/logo-mark.svg" alt="" width="30" height="30"><span><b>Watt</b>ermelon</span></a>
+  <a class="pill" href="/">Home</a>
+</header>
+
+<section class="hero">
+  <p class="kicker">Support</p>
+  <h1>How can we <span>help?</span></h1>
+  <p class="lead">Answers to common questions about the Wattermelon app for iPhone. Still stuck? Write to us, a real person reads every email.</p>
+</section>
+
+<div class="contact">
+  <div>
+    <h2>Email us</h2>
+    <p>English, Danish or Russian. Add your iPhone model, iOS version and a screenshot if you can.</p>
+  </div>
+  <a class="btn" href="mailto:hello@wattermelon.com">hello@wattermelon.com</a>
+</div>
+
+<h3 class="sec">Common questions</h3>
+
+<details open>
+  <summary>I can't sign in</summary>
+  <div class="ans"><p>Tap <b>Forgot password</b> on the sign-in screen and follow the link in the email. No email? Check your spam folder, or write to us.</p><p>To change your name, photo or other details, open <b>Profile</b> in the app.</p></div>
+</details>
+
+<details>
+  <summary>Delete my account and data</summary>
+  <div class="ans"><p>In the app: <b>Profile › Delete account</b>. Your account and data are removed; backups are erased within 90 days.</p><p>Can't open the app? Email <a href="mailto:hello@wattermelon.com">hello@wattermelon.com</a> from your account's address and we'll delete it for you.</p></div>
+</details>
+
+<details>
+  <summary>Subscriptions and payments</summary>
+  <div class="ans"><p>Wattermelon is free. If paid features are added later, they are billed by Apple.</p><p>Manage or cancel a subscription in <b>iPhone Settings › your name › Subscriptions</b>. Refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p></div>
+</details>
+
+<details>
+  <summary>Report someone or stay safe</summary>
+  <div class="ans"><p>In <b>Together</b> you can report any invite or message and block its author. We review every report within 24 hours.</p><p>If someone is in danger, call your local emergency number first.</p></div>
+</details>
+
+<details>
+  <summary>Garmin, Apple Health, intervals.icu</summary>
+  <div class="ans"><p>Connect your sources in the app under <b>Connections</b>. To stop sharing, disconnect the source there at any time.</p></div>
+</details>
+
+<div class="legal">
+  <a href="/privacy/">Privacy Policy<span>What we store and why</span></a>
+  <a href="/terms/">Terms of Use<span>The rules of the app</span></a>
+</div>
+
+<footer>
+  <span>© 2026 Wattermelon</span>
+  <a href="/">Home</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+  <a href="mailto:hello@wattermelon.com">hello@wattermelon.com</a>
+</footer>
+</div>
+</body>
+</html>
